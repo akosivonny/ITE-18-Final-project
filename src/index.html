@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haunted House - Horror Game</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <canvas class="webgl"></canvas>
+    
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen">
+        <div class="screen-content">
+            <h1 class="title">HAUNTED HOUSE</h1>
+            <p class="subtitle">A Horror 3D Experience</p>
+            <button id="startButton" class="start-button">Click to Start</button>
+            <div class="instructions">
+                <p><strong>Controls:</strong></p>
+                <p>WASD - Move | Shift - Run | Mouse - Look Around | F - Toggle Flashlight | Space - Jump</p>
+                <p><strong>Objective:</strong> Collect all 3 keys to escape!</p>
+                <p class="warning">⚠️ Beware of the ghosts - they will drain your health!</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Game UI -->
+    <div id="gameUI" class="game-ui">
+        <!-- Crosshair -->
+        <div class="crosshair"></div>
+        
+        <!-- Health Bar -->
+        <div class="health-container">
+            <div class="health-label">Health</div>
+            <div class="health-bar-container">
+                <div id="healthBar" class="health-bar"></div>
+            </div>
+            <div id="healthText" class="health-text">Health: 100%</div>
+        </div>
+        
+        <!-- Keys Counter -->
+        <div class="keys-container">
+            <div id="keysText" class="keys-text">Keys: 0/3</div>
+        </div>
+        
+        <!-- Objective -->
+        <div class="objective-container">
+            <div id="objectiveText" class="objective-text">Objective: Collect 3 keys (0/3)</div>
+        </div>
+        
+        <!-- Flashlight Indicator -->
+        <div id="flashlightIndicator" class="flashlight-indicator">🔦 ON</div>
+        
+        <!-- Key Collection Notification -->
+        <div id="keyNotification" class="key-notification" style="display: none;">
+            <div class="key-notification-content">
+                <span class="key-icon">🔑</span>
+                <span class="key-notification-text">KEY COLLECTED!</span>
+            </div>
+        </div>
+        
+        <!-- Damage Indicator (Screen Edge Glow) -->
+        <div id="damageIndicator" class="damage-indicator"></div>
+        
+        <!-- Minimap/Compass -->
+        <div id="minimap" class="minimap">
+            <div class="minimap-title">MAP</div>
+            <canvas id="minimapCanvas" class="minimap-canvas"></canvas>
+            <div class="minimap-legend">
+                <div class="legend-item"><span class="legend-icon player-icon"></span> You</div>
+                <div class="legend-item"><span class="legend-icon key-icon"></span> Key</div>
+                <div class="legend-item"><span class="legend-icon house-icon"></span> House</div>
+            </div>
+        </div>
+        
+        <!-- Screen Flash Overlay -->
+        <div id="screenFlash" class="screen-flash"></div>
+        
+        <!-- Blood/Damage Overlay -->
+        <div id="bloodOverlay" class="blood-overlay"></div>
+        
+        <!-- Camera Shake Container -->
+        <div id="cameraShake" class="camera-shake"></div>
+    </div>
+    
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="screen" style="display: none;">
+        <div class="screen-content">
+            <h1 class="title">GAME OVER</h1>
+            <p class="subtitle">The spirits have claimed you...</p>
+            <button id="restartButton" class="start-button">Restart Game</button>
+        </div>
+    </div>
+    
+    <!-- Win Screen -->
+    <div id="winScreen" class="screen" style="display: none;">
+        <div class="screen-content">
+            <h1 class="title">YOU ESCAPED!</h1>
+            <p class="subtitle">You survived the haunted house!</p>
+            <button id="restartButtonWin" class="start-button">Play Again</button>
+        </div>
+    </div>
+    
+    <script type="module" src="./script.js"></script>
+</body>
+</html>

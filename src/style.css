@@ -1,0 +1,455 @@
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body
+{
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    color: #fff;
+}
+
+.webgl
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    outline: none;
+    cursor: crosshair;
+}
+
+/* Start/Game Over/Win Screens */
+.screen
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    pointer-events: auto;
+}
+
+.screen-content
+{
+    text-align: center;
+    padding: 2rem;
+}
+
+.title
+{
+    font-size: 4rem;
+    font-weight: bold;
+    color: #ff0000;
+    text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+    margin-bottom: 1rem;
+    letter-spacing: 0.2em;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse
+{
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.subtitle
+{
+    font-size: 1.5rem;
+    color: #ccc;
+    margin-bottom: 2rem;
+}
+
+.start-button
+{
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    background: #ff0000;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    pointer-events: auto;
+    z-index: 1001;
+    position: relative;
+}
+
+.start-button:hover
+{
+    background: #cc0000;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff0000;
+}
+
+.start-button:active
+{
+    transform: scale(0.95);
+}
+
+.instructions
+{
+    margin-top: 2rem;
+    color: #aaa;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.instructions p
+{
+    margin: 0.5rem 0;
+}
+
+.warning
+{
+    color: #ff9800 !important;
+    font-weight: bold;
+    margin-top: 1rem !important;
+}
+
+/* Game UI */
+.game-ui
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* Crosshair */
+.crosshair
+{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+.crosshair::before,
+.crosshair::after
+{
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.crosshair::before
+{
+    width: 2px;
+    height: 20px;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.crosshair::after
+{
+    width: 20px;
+    height: 2px;
+    left: -10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Health Bar */
+.health-container
+{
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 300px;
+}
+
+.health-label
+{
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.health-bar-container
+{
+    width: 100%;
+    height: 25px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #fff;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.health-bar
+{
+    height: 100%;
+    width: 100%;
+    background: #4caf50;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+.health-text
+{
+    margin-top: 5px;
+    font-size: 0.85rem;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Keys Container */
+.keys-container
+{
+    position: absolute;
+    top: 100px;
+    left: 20px;
+}
+
+.keys-text
+{
+    font-size: 1.1rem;
+    color: #ffd700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    font-weight: bold;
+}
+
+/* Objective Container */
+.objective-container
+{
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px 30px;
+    border-radius: 10px;
+    border: 2px solid #fff;
+}
+
+.objective-text
+{
+    font-size: 1rem;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Flashlight Indicator */
+.flashlight-indicator
+{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.2rem;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: 2px solid #fff;
+}
+
+/* Key Collection Notification */
+.key-notification
+{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 200;
+    pointer-events: none;
+    transition: opacity 0.5s;
+}
+
+.key-notification-content
+{
+    background: rgba(0, 0, 0, 0.9);
+    padding: 20px 40px;
+    border-radius: 10px;
+    border: 3px solid #ffd700;
+    box-shadow: 0 0 30px #ffd700;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.key-icon
+{
+    font-size: 2.5rem;
+    animation: keyPulse 0.5s infinite;
+}
+
+@keyframes keyPulse
+{
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.key-notification-text
+{
+    font-size: 1.8rem;
+    color: #ffd700;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ffd700;
+    letter-spacing: 0.1em;
+}
+
+/* Damage Indicator (Screen Edge Glow) */
+.damage-indicator
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 150;
+    background: radial-gradient(circle at center, transparent 0%, rgba(255, 0, 0, 0.3) 100%);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+/* Screen Flash */
+.screen-flash
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 140;
+    background: rgba(255, 255, 255, 0);
+    transition: background 0.3s;
+    display: none;
+}
+
+/* Blood Overlay */
+.blood-overlay
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 145;
+    background: radial-gradient(circle at center, transparent 0%, rgba(139, 0, 0, 0.6) 100%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    mix-blend-mode: multiply;
+}
+
+.blood-overlay::before
+{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(139, 0, 0, 0.4) 0%, transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(139, 0, 0, 0.4) 0%, transparent 30%),
+        radial-gradient(circle at 50% 50%, rgba(139, 0, 0, 0.3) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* Camera Shake */
+.camera-shake
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Minimap */
+.minimap
+{
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #fff;
+    border-radius: 10px;
+    padding: 10px;
+    z-index: 100;
+}
+
+.minimap-title
+{
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.minimap-canvas
+{
+    display: block;
+    border: 1px solid #666;
+    border-radius: 5px;
+}
+
+.minimap-legend
+{
+    margin-top: 8px;
+    font-size: 0.7rem;
+    color: #fff;
+}
+
+.legend-item
+{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 3px 0;
+}
+
+.legend-icon
+{
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.player-icon
+{
+    background: #00ff00;
+    box-shadow: 0 0 5px #00ff00;
+}
+
+.key-icon
+{
+    background: #ffd700;
+    box-shadow: 0 0 5px #ffd700;
+}
+
+.house-icon
+{
+    background: #8b4513;
+}
